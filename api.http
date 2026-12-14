@@ -1,0 +1,55 @@
+### Collaborative To-Do API - sample requests (VS Code "REST Client" / JetBrains HTTP Client)
+@baseUrl = http://localhost:3000
+@taskId = PASTE-A-TASK-ID-HERE
+
+### 1. CREATE a task (expects 201 Created)
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Finish SE project report",
+  "description": "Write introduction, implementation, results and conclusion",
+  "dueDate": "2026-12-20T17:00:00Z"
+}
+
+### 1b. CREATE with missing title (expects 400 Bad Request)
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+
+{
+  "description": "This payload has no title"
+}
+
+### 2. READ ALL tasks (expects 200 OK)
+GET {{baseUrl}}/api/tasks
+
+### 2b. READ ALL - only completed tasks
+GET {{baseUrl}}/api/tasks?completed=true
+
+### 2c. READ ALL - only pending tasks
+GET {{baseUrl}}/api/tasks?completed=false
+
+### 3. READ ONE task (expects 200, or 404 if the id does not exist)
+GET {{baseUrl}}/api/tasks/{{taskId}}
+
+### 4a. UPDATE (PUT - full replacement, title required) -> 200 OK
+PUT {{baseUrl}}/api/tasks/{{taskId}}
+Content-Type: application/json
+
+{
+  "title": "Finish SE project report (final)",
+  "description": "Add screenshots and APA references",
+  "isCompleted": false,
+  "dueDate": "2026-12-22T17:00:00Z"
+}
+
+### 4b. UPDATE (PATCH - partial) -> 200 OK
+PATCH {{baseUrl}}/api/tasks/{{taskId}}
+Content-Type: application/json
+
+{
+  "isCompleted": true
+}
+
+### 5. DELETE a task (expects 204 No Content)
+DELETE {{baseUrl}}/api/tasks/{{taskId}}
